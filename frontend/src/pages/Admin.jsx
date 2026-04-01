@@ -48,44 +48,44 @@ export default function Admin() {
 
   const fetchStats = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/admin/stats', { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/admin/stats', { headers: { Authorization: `Bearer ${token}` } });
       setStats(res.data);
     } catch (err) { toast.error('Failed to load stats'); }
   };
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/admin/users', { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/admin/users', { headers: { Authorization: `Bearer ${token}` } });
       setDataList(res.data);
     } catch (err) { toast.error('Failed to load users'); }
   };
 
   const fetchCharities = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/admin/charities', { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/admin/charities', { headers: { Authorization: `Bearer ${token}` } });
       setDataList(res.data);
     } catch (err) { toast.error('Failed to load charities'); }
   };
 
   const fetchEvents = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/events');
+      const res = await axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/events');
       setDataList(res.data);
     } catch (err) { toast.error('Failed to load events'); }
   };
 
   const fetchDraws = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/admin/draws', { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/admin/draws', { headers: { Authorization: `Bearer ${token}` } });
       setDataList(res.data);
     } catch (err) { toast.error('Failed to load draws'); }
   };
 
   const fetchProofs = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/admin/proofs', { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/admin/proofs', { headers: { Authorization: `Bearer ${token}` } });
       setDataList(res.data);
-      const resDraws = await axios.get('http://localhost:5000/api/admin/draws', { headers: { Authorization: `Bearer ${token}` } });
+      const resDraws = await axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/admin/draws', { headers: { Authorization: `Bearer ${token}` } });
       setHistoricDraws(resDraws.data);
     } catch (err) { toast.error('Failed to load proofs'); }
   };
@@ -94,11 +94,11 @@ export default function Admin() {
     setIsProcessing(true);
     const loadingId = toast.loading('Simulating draw...');
     try {
-      const res = await axios.post('http://localhost:5000/api/admin/draws/simulate', { logicType: simulateForm.logicType }, { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.post('https://golf-charity-platform-2-ub7e.onrender.com/api/admin/draws/simulate', { logicType: simulateForm.logicType }, { headers: { Authorization: `Bearer ${token}` } });
       setSimulatedResult(res.data);
       toast.success('Simulation generated', { id: loadingId });
-    } catch (err) { 
-      toast.error(err.response?.data?.msg || 'Simulation failed', { id: loadingId }); 
+    } catch (err) {
+      toast.error(err.response?.data?.msg || 'Simulation failed', { id: loadingId });
     } finally {
       setIsProcessing(false);
     }
@@ -109,7 +109,7 @@ export default function Admin() {
     setIsProcessing(true);
     const loadingId = toast.loading('Publishing results...');
     try {
-      await axios.post('http://localhost:5000/api/admin/draws/publish', {
+      await axios.post('https://golf-charity-platform-2-ub7e.onrender.com/api/admin/draws/publish', {
         ...simulateForm,
         winningNumbers: simulatedResult.winningNumbers,
         winners: simulatedResult.winners
@@ -117,8 +117,8 @@ export default function Admin() {
       toast.success('Draw Published!', { id: loadingId });
       setSimulatedResult(null);
       fetchDraws();
-    } catch (err) { 
-      toast.error('Failed to publish', { id: loadingId }); 
+    } catch (err) {
+      toast.error('Failed to publish', { id: loadingId });
     } finally {
       setIsProcessing(false);
     }
@@ -130,7 +130,7 @@ export default function Admin() {
     const body = { name: fd.get('name'), description: fd.get('description'), totalRaised: fd.get('totalRaised') || 0 };
     const loadingId = toast.loading('Creating charity...');
     try {
-      await axios.post('http://localhost:5000/api/admin/charities', body, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.post('https://golf-charity-platform-2-ub7e.onrender.com/api/admin/charities', body, { headers: { Authorization: `Bearer ${token}` } });
       fetchCharities();
       e.target.reset();
       toast.success('Charity created!', { id: loadingId });
@@ -141,7 +141,7 @@ export default function Admin() {
     e.preventDefault();
     const loadingId = toast.loading('Updating charity...');
     try {
-      await axios.put(`http://localhost:5000/api/admin/charities/${editingCharityId}`, editCharityForm, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.put(`https://golf-charity-platform-2-ub7e.onrender.com/api/admin/charities/${editingCharityId}`, editCharityForm, { headers: { Authorization: `Bearer ${token}` } });
       setEditingCharityId(null);
       fetchCharities();
       toast.success('Charity updated', { id: loadingId });
@@ -152,7 +152,7 @@ export default function Admin() {
     if (!window.confirm('Delete this charity?')) return;
     const loadingId = toast.loading('Deleting charity...');
     try {
-      await axios.delete(`http://localhost:5000/api/admin/charities/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.delete(`https://golf-charity-platform-2-ub7e.onrender.com/api/admin/charities/${id}`, { headers: { Authorization: `Bearer ${token}` } });
       fetchCharities();
       toast.success('Charity deleted', { id: loadingId });
     } catch (err) { toast.error('Error deleting charity', { id: loadingId }); }
@@ -164,7 +164,7 @@ export default function Admin() {
     const payload = { ...eventForm };
     if (!payload.charity) delete payload.charity;
     try {
-      await axios.post('http://localhost:5000/api/events', payload, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.post('https://golf-charity-platform-2-ub7e.onrender.com/api/events', payload, { headers: { Authorization: `Bearer ${token}` } });
       fetchEvents();
       setEventForm({ title: '', description: '', date: '', location: '', charity: '' });
       toast.success('Event created!', { id: loadingId });
@@ -177,7 +177,7 @@ export default function Admin() {
     const payload = { ...eventForm };
     if (!payload.charity) delete payload.charity;
     try {
-      await axios.put(`http://localhost:5000/api/events/${editingEventId}`, payload, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.put(`https://golf-charity-platform-2-ub7e.onrender.com/api/events/${editingEventId}`, payload, { headers: { Authorization: `Bearer ${token}` } });
       setEditingEventId(null);
       fetchEvents();
       setEventForm({ title: '', description: '', date: '', location: '', charity: '' });
@@ -189,7 +189,7 @@ export default function Admin() {
     if (!window.confirm('Delete this event?')) return;
     const loadingId = toast.loading('Deleting event...');
     try {
-      await axios.delete(`http://localhost:5000/api/events/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.delete(`https://golf-charity-platform-2-ub7e.onrender.com/api/events/${id}`, { headers: { Authorization: `Bearer ${token}` } });
       fetchEvents();
       toast.success('Event deleted', { id: loadingId });
     } catch (err) { toast.error('Error deleting event', { id: loadingId }); }
@@ -199,7 +199,7 @@ export default function Admin() {
     const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
     const loadingId = toast.loading('Updating subscription...');
     try {
-      await axios.put(`http://localhost:5000/api/admin/users/${id}/subscription`, { status: newStatus }, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.put(`https://golf-charity-platform-2-ub7e.onrender.com/api/admin/users/${id}/subscription`, { status: newStatus }, { headers: { Authorization: `Bearer ${token}` } });
       fetchUsers();
       toast.success(`Subscription ${newStatus}`, { id: loadingId });
     } catch (err) { toast.error('Error updating subscription', { id: loadingId }); }
@@ -208,7 +208,7 @@ export default function Admin() {
   const updateProofStatus = async (id, status) => {
     const loadingId = toast.loading(`Marking as ${status}...`);
     try {
-      await axios.put(`http://localhost:5000/api/admin/proofs/${id}/status`, { status, reviewNotes: 'Reviewed by admin' }, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.put(`https://golf-charity-platform-2-ub7e.onrender.com/api/admin/proofs/${id}/status`, { status, reviewNotes: 'Reviewed by admin' }, { headers: { Authorization: `Bearer ${token}` } });
       fetchProofs();
       toast.success(`Proof ${status}`, { id: loadingId });
     } catch (err) { toast.error('Error updating proof', { id: loadingId }); }
@@ -363,10 +363,10 @@ export default function Admin() {
               <div className="admin-table-wrapper">
                 <h2>Manage Upcoming Events</h2>
                 <form onSubmit={editingEventId ? updateEvent : createEvent} className="add-charity-form" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                  <input type="text" value={eventForm.title} onChange={e => setEventForm({...eventForm, title: e.target.value})} placeholder="Event Title" required />
-                  <input type="date" value={eventForm.date} onChange={e => setEventForm({...eventForm, date: e.target.value})} required />
-                  <input type="text" value={eventForm.description} onChange={e => setEventForm({...eventForm, description: e.target.value})} placeholder="Description" required style={{ gridColumn: '1 / -1' }} />
-                  <input type="text" value={eventForm.location} onChange={e => setEventForm({...eventForm, location: e.target.value})} placeholder="Location" />
+                  <input type="text" value={eventForm.title} onChange={e => setEventForm({ ...eventForm, title: e.target.value })} placeholder="Event Title" required />
+                  <input type="date" value={eventForm.date} onChange={e => setEventForm({ ...eventForm, date: e.target.value })} required />
+                  <input type="text" value={eventForm.description} onChange={e => setEventForm({ ...eventForm, description: e.target.value })} placeholder="Description" required style={{ gridColumn: '1 / -1' }} />
+                  <input type="text" value={eventForm.location} onChange={e => setEventForm({ ...eventForm, location: e.target.value })} placeholder="Location" />
                   <div style={{ display: 'flex', gap: '10px' }}>
                     <button type="submit" className="btn-primary" style={{ flex: 1 }}>{editingEventId ? 'Update Event' : 'Add Event'}</button>
                     {editingEventId && <button type="button" onClick={() => { setEditingEventId(null); setEventForm({ title: '', description: '', date: '', location: '', charity: '' }); }} style={{ background: 'transparent', color: '#ccc', border: '1px solid #555', padding: '8px 12px', borderRadius: '4px' }}>Cancel</button>}

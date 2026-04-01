@@ -16,7 +16,7 @@ export default function Subscribe() {
         const token = localStorage.getItem('token');
         if (!token) return navigate('/login');
 
-        const res = await axios.get('http://localhost:5000/api/auth/me', {
+        const res = await axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/auth/me', {
           headers: { Authorization: `Bearer ${token}` }
         });
 
@@ -38,7 +38,7 @@ export default function Subscribe() {
     setLoadingAction(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.post('http://localhost:5000/api/auth/subscribe', { plan }, {
+      const res = await axios.post('https://golf-charity-platform-2-ub7e.onrender.com/api/auth/subscribe', { plan }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       // Update local storage
@@ -65,14 +65,14 @@ export default function Subscribe() {
     <>
       <Header />
       <div className="dashboard-container" style={{ paddingTop: '4rem' }}>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-panel" style={{padding: '3rem 2rem', maxWidth: '800px', margin: '0 auto', textAlign: 'center'}}>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-panel" style={{ padding: '3rem 2rem', maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
           <h2 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#113f36' }}>Subscribe to Fairway Impact</h2>
           <p style={{ color: 'var(--text-muted)', marginBottom: '3rem', fontSize: '1.1rem' }}>
             You are not subscribed yet! Choose a plan below to unlock your dashboard, log scores, and enter the monthly prize draw.
           </p>
-          
+
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', textAlign: 'left' }}>
-            
+
             <div className="glass-panel" style={{ padding: '2.5rem', border: '1px solid var(--border-color)', borderRadius: '8px', cursor: 'pointer', transition: 'border-color 0.3s' }}>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>Monthly Plan</h3>
               <div style={{ fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '1.5rem', color: 'var(--primary)' }}>$10<span style={{ fontSize: '1.2rem', color: 'var(--text-muted)' }}>/mo</span></div>

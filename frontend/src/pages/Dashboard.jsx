@@ -38,10 +38,10 @@ export default function Dashboard() {
         if (!token) return navigate('/login');
 
         const [userRes, scoresRes, charitiesRes, eventsRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/auth/me', { headers: { Authorization: `Bearer ${token}` } }),
-          axios.get('http://localhost:5000/api/scores', { headers: { Authorization: `Bearer ${token}` } }),
-          axios.get('http://localhost:5000/api/charities'),
-          axios.get('http://localhost:5000/api/events')
+          axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/auth/me', { headers: { Authorization: `Bearer ${token}` } }),
+          axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/scores', { headers: { Authorization: `Bearer ${token}` } }),
+          axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/charities'),
+          axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/events')
         ]);
 
         // Enforce Subscription Access Control directly in Dashboard
@@ -80,8 +80,8 @@ export default function Dashboard() {
       const token = localStorage.getItem('token');
       const payload = { ...profileData };
       if (!payload.supportedCharity) delete payload.supportedCharity;
-      
-      const res = await axios.put('http://localhost:5000/api/auth/profile', payload, {
+
+      const res = await axios.put('https://golf-charity-platform-2-ub7e.onrender.com/api/auth/profile', payload, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setUser(res.data);
@@ -102,7 +102,7 @@ export default function Dashboard() {
     if (sliderPercentage === (user.customCharityPercentage || 10)) return;
     try {
       const token = localStorage.getItem('token');
-      await axios.put('http://localhost:5000/api/auth/profile', { customCharityPercentage: sliderPercentage }, {
+      await axios.put('https://golf-charity-platform-2-ub7e.onrender.com/api/auth/profile', { customCharityPercentage: sliderPercentage }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setUser(prev => ({ ...prev, customCharityPercentage: sliderPercentage }));
@@ -123,7 +123,7 @@ export default function Dashboard() {
 
     const loaderId = toast.loading('Uploading proof...');
     try {
-      await axios.post('http://localhost:5000/api/uploads/proof', formData, {
+      await axios.post('https://golf-charity-platform-2-ub7e.onrender.com/api/uploads/proof', formData, {
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'multipart/form-data' }
       });
       toast.success('Proof uploaded successfully!', { id: loaderId });
@@ -139,7 +139,7 @@ export default function Dashboard() {
     const loaderId = toast.loading(`Subscribing to ${plan} plan...`);
     try {
       const token = localStorage.getItem('token');
-      await axios.post('http://localhost:5000/api/auth/subscribe', { plan }, {
+      await axios.post('https://golf-charity-platform-2-ub7e.onrender.com/api/auth/subscribe', { plan }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success(`Successfully subscribed to ${plan} plan!`, { id: loaderId });
@@ -172,7 +172,7 @@ export default function Dashboard() {
   const handleUpdateScore = async (id) => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.put(`http://localhost:5000/api/scores/${id}`, editScoreData, {
+      const res = await axios.put(`https://golf-charity-platform-2-ub7e.onrender.com/api/scores/${id}`, editScoreData, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setScores(scores.map(s => s._id === id ? res.data : s));
@@ -248,16 +248,16 @@ export default function Dashboard() {
                     $ {impactAmountOverview}
                   </span>
                   {!user.supportedCharity && <Link to="/charities" style={{ color: 'var(--primary)', fontSize: '0.9rem', marginTop: '0.5rem' }}>Select a cause →</Link>}
-                  
+
                   {user.supportedCharity && (
                     <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '1rem', width: '100%', marginTop: 'auto' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>
                         <span>Contribution Level</span>
                         <strong className="text-primary" style={{ fontSize: '0.95rem' }}>{sliderPercentage}%</strong>
                       </div>
-                      <input 
-                        type="range" min="10" max="100" 
-                        value={sliderPercentage} 
+                      <input
+                        type="range" min="10" max="100"
+                        value={sliderPercentage}
                         onChange={handlePercentageChange}
                         onMouseUp={savePercentageUpdate}
                         onTouchEnd={savePercentageUpdate}
@@ -277,9 +277,9 @@ export default function Dashboard() {
                 </h2>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>
                   {events.map((ev, i) => (
-                    <motion.div 
-                      key={ev._id} 
-                      className="glass-panel" 
+                    <motion.div
+                      key={ev._id}
+                      className="glass-panel"
                       style={{ padding: '1.5rem', border: '1px solid rgba(16, 185, 129, 0.2)' }}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -307,9 +307,9 @@ export default function Dashboard() {
               ) : (
                 <div className="scores-list glass-panel">
                   {scores.map((score, idx) => (
-                    <motion.div 
-                      key={score._id} 
-                      className="score-item" 
+                    <motion.div
+                      key={score._id}
+                      className="score-item"
                       style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}

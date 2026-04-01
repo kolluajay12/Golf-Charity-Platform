@@ -19,8 +19,8 @@ export default function Charities() {
     const fetchData = async () => {
       try {
         const [charitiesRes, eventsRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/charities'),
-          axios.get('http://localhost:5000/api/events')
+          axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/charities'),
+          axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/events')
         ]);
         setCharities(charitiesRes.data);
         setEvents(eventsRes.data);
@@ -44,7 +44,7 @@ export default function Charities() {
       const token = localStorage.getItem('token');
       if (!token) return navigate('/login');
 
-      const res = await axios.put('http://localhost:5000/api/auth/profile',
+      const res = await axios.put('https://golf-charity-platform-2-ub7e.onrender.com/api/auth/profile',
         { supportedCharity: charityId },
         { headers: { Authorization: `Bearer ${token}` } }
       );

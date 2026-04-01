@@ -23,13 +23,13 @@ export default function ScoreEntry() {
     const checkSub = async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get('http://localhost:5000/api/auth/me', {
+        const res = await axios.get('https://golf-charity-platform-2-ub7e.onrender.com/api/auth/me', {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (res.data.subscription?.status !== 'active') {
           return navigate('/subscribe');
         }
-      } catch (err) {}
+      } catch (err) { }
     };
     checkSub();
   }, []);
@@ -48,7 +48,7 @@ export default function ScoreEntry() {
         chosenCharity: user?.supportedCharity || undefined
       };
 
-      await axios.post('http://localhost:5000/api/scores', payload, {
+      await axios.post('https://golf-charity-platform-2-ub7e.onrender.com/api/scores', payload, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Score logged successfully!', { id: loadingToast });
@@ -65,7 +65,7 @@ export default function ScoreEntry() {
     <>
       <Header />
       <div className="score-container">
-        <motion.div 
+        <motion.div
           className="score-card glass-panel"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -84,60 +84,60 @@ export default function ScoreEntry() {
               <form onSubmit={handleSubmit} className="score-form">
                 <div className="form-group">
                   <label>Date of Round</label>
-                  <input 
-                    type="date" 
-                    required 
+                  <input
+                    type="date"
+                    required
                     value={formData.date}
-                    onChange={e => setFormData({...formData, date: e.target.value})}
+                    onChange={e => setFormData({ ...formData, date: e.target.value })}
                   />
                 </div>
                 <div className="form-group">
                   <label>Course Name</label>
-              <input 
-                type="text" 
-                required 
-                value={formData.courseName}
-                onChange={e => setFormData({...formData, courseName: e.target.value})}
-                placeholder="e.g. Pebble Beach"
-              />
-            </div>
+                  <input
+                    type="text"
+                    required
+                    value={formData.courseName}
+                    onChange={e => setFormData({ ...formData, courseName: e.target.value })}
+                    placeholder="e.g. Pebble Beach"
+                  />
+                </div>
 
-            <div className="form-row">
-              <div className="form-group">
-                <label>Stableford Points (1-45)</label>
-                <input 
-                  type="number" 
-                  required 
-                  min="1"
-                  max="45"
-                  value={formData.stablefordPoints}
-                  onChange={e => setFormData({...formData, stablefordPoints: e.target.value})}
-                />
-              </div>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Stableford Points (1-45)</label>
+                    <input
+                      type="number"
+                      required
+                      min="1"
+                      max="45"
+                      value={formData.stablefordPoints}
+                      onChange={e => setFormData({ ...formData, stablefordPoints: e.target.value })}
+                    />
+                  </div>
 
-              <div className="form-group">
-                <label>Handicap</label>
-                <input 
-                  type="number" 
-                  value={formData.handicap}
-                  onChange={e => setFormData({...formData, handicap: e.target.value})}
-                />
-              </div>
-            </div>
+                  <div className="form-group">
+                    <label>Handicap</label>
+                    <input
+                      type="number"
+                      value={formData.handicap}
+                      onChange={e => setFormData({ ...formData, handicap: e.target.value })}
+                    />
+                  </div>
+                </div>
 
-            <div className="form-group">
-              <label>Gross Score (Optional)</label>
-              <input 
-                type="number" 
-                value={formData.grossScore}
-                onChange={e => setFormData({...formData, grossScore: e.target.value})}
-              />
-            </div>
+                <div className="form-group">
+                  <label>Gross Score (Optional)</label>
+                  <input
+                    type="number"
+                    value={formData.grossScore}
+                    onChange={e => setFormData({ ...formData, grossScore: e.target.value })}
+                  />
+                </div>
 
-            <button type="submit" className="btn-primary auth-submit" disabled={loading} style={{ opacity: loading ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-              {loading ? <><Loader2 size={18} className="spinner" /> Submitting...</> : 'Submit Score'}
-            </button>
-          </form>
+                <button type="submit" className="btn-primary auth-submit" disabled={loading} style={{ opacity: loading ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                  {loading ? <><Loader2 size={18} className="spinner" /> Submitting...</> : 'Submit Score'}
+                </button>
+              </form>
             </>
           )}
         </motion.div>
