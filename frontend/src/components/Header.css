@@ -1,0 +1,82 @@
+/* =========================
+   DESKTOP (UNCHANGED)
+========================= */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* =========================
+   MOBILE FIX
+========================= */
+@media (max-width: 768px) {
+
+    /* Show links normally first (so they are visible) */
+    .nav-links {
+        position: static;
+        width: 100%;
+        height: auto;
+        background: transparent;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 0;
+        gap: 10px;
+    }
+
+    /* Only convert to sidebar when nav-open is active */
+    body.nav-open .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 260px;
+        height: 100%;
+        background: #0f172a;
+        padding: 20px;
+        z-index: 1000;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    /* Hide it initially for sidebar mode */
+    body:not(.nav-open) .nav-links.sidebar-mode {
+        display: none;
+    }
+
+    /* Sidebar links style */
+    body.nav-open .nav-links a {
+        color: #cbd5e1 !important;
+        font-size: 16px;
+        width: 100%;
+    }
+
+    body.nav-open .nav-links a:hover {
+        color: #fff !important;
+    }
+
+    /* Profile section */
+    body.nav-open .nav-links div {
+        margin-left: 0 !important;
+        width: 100%;
+        border-top: 1px solid #334155;
+        padding-top: 15px;
+    }
+
+    /* Overlay */
+    body.nav-open::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 900;
+    }
+
+    /* Prevent scroll */
+    body.nav-open {
+        overflow: hidden;
+    }
+}

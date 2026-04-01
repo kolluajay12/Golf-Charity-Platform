@@ -1,0 +1,138 @@
+.admin-container {
+  padding: 3rem 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.admin-header {
+  margin-bottom: 3rem;
+}
+
+.admin-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.admin-header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.admin-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.admin-sidebar {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  border-radius: 12px;
+}
+
+.admin-sidebar button {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-size: 1rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.admin-sidebar button:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.admin-sidebar button.active {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--primary);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+
+.admin-content {
+  flex: 1;
+  padding: 2.5rem;
+  border-radius: 12px;
+  min-height: 500px;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.admin-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.admin-table-wrapper h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.admin-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.badge {
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.badge.active { background: rgba(16, 185, 129, 0.2); color: var(--primary); }
+.badge.inactive { background: rgba(156, 163, 175, 0.2); color: var(--text-muted); }
+.badge.cancelled { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+
+.badge.pending { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+.badge.approved, .badge.verified { background: rgba(16, 185, 129, 0.2); color: var(--primary); }
+.badge.rejected { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+
+.add-charity-form {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.add-charity-form input {
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: #fff;
+  flex: 1;
+}
+
+.mt-4 { margin-top: 2rem; }
